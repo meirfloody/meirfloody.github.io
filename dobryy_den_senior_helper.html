@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a42">
+  <title>Добрый день — простой помощник</title>
+  <style>
+    :root { --bg:#f5f7f2; --paper:#fff; --ink:#172522; --green:#174a42; --soft:#e5efe9; --gold:#f4d889; --line:#d5dfd8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:20px/1.6 Arial, sans-serif; }
+    header { background:var(--green); color:white; padding:28px 20px; }
+    .wrap { width:min(100% - 32px, 980px); margin:auto; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin:0 0 8px; }
+    header p { margin:0; font-size:1.15rem; }
+    .controls { display:flex; gap:10px; flex-wrap:wrap; }
+    button { border:2px solid var(--green); background:white; color:var(--green); border-radius:12px; padding:10px 16px; font:700 1rem Arial; cursor:pointer; }
+    header button { border-color:white; color:white; background:transparent; }
+    button:focus, a:focus { outline:4px solid var(--gold); outline-offset:3px; }
+    main { padding:28px 0 48px; }
+    .welcome { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:24px; margin-bottom:22px; }
+    h2 { font-size:1.65rem; margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:16px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .card h2 { color:var(--green); }
+    .phone { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .phone:last-child { border:0; }
+    .number { font-size:1.5rem; font-weight:800; white-space:nowrap; }
+    a { color:#124f87; font-weight:700; }
+    .tip { background:var(--soft); border-left:6px solid var(--green); padding:14px 16px; border-radius:10px; margin:12px 0; }
+    footer { text-align:center; padding:22px; color:#43534d; font-size:.95rem; }
+    .large { font-size:23px; }
+    .contrast { --bg:#000; --paper:#111; --ink:#fff; --green:#ffdf00; --soft:#222; --line:#777; }
+    .contrast header { background:#000; color:#ffdf00; border-bottom:3px solid #ffdf00; }
+    .contrast button { background:#111; color:#ffdf00; border-color:#ffdf00; }
+    .contrast a { color:#8fcaff; }
+    @media (max-width:560px) { body{font-size:18px} .number{font-size:1.25rem} .phone{align-items:flex-start} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Добрый день!</h1>
+      <p>Простой и понятный помощник на каждый день</p>
+    </div>
+    <div class="controls" aria-label="Настройки отображения">
+      <button type="button" id="bigger" aria-label="Увеличить текст">А+</button>
+      <button type="button" id="smaller" aria-label="Уменьшить текст">А−</button>
+      <button type="button" id="contrast">Высокий контраст</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="welcome">
+    <h2>Всё важное — в одном месте</h2>
+    <p>Здесь собраны полезные номера, простые советы и напоминания. Нажимайте на нужный раздел. Текст можно увеличить кнопкой «А+».</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Важные телефоны</h2>
+      <p>Казахстан: звонки на экстренные номера бесплатны.</p>
+      <div class="phone"><span>Единая служба помощи</span><a class="number" href="tel:112">112</a></div>
+      <div class="phone"><span>Скорая помощь</span><a class="number" href="tel:103">103</a></div>
+      <div class="phone"><span>Полиция</span><a class="number" href="tel:102">102</a></div>
+      <div class="phone"><span>Пожарная служба</span><a class="number" href="tel:101">101</a></div>
+    </section>
+
+    <section class="card">
+      <h2>Осторожно: мошенники</h2>
+      <div class="tip">Не сообщайте никому SMS-коды, PIN-код и пароли от банковских приложений.</div>
+      <div class="tip">Если звонящий торопит перевести деньги или говорит о «безопасном счёте» — завершите разговор и сами позвоните в банк по официальному номеру.</div>
+      <div class="tip">Не открывайте подозрительные ссылки из сообщений.</div>
+    </section>
+
+    <section class="card">
+      <h2>Полезные привычки</h2>
+      <ul>
+        <li>Пейте воду в течение дня.</li>
+        <li>Держите нужные контакты рядом с телефоном.</li>
+        <li>Проверяйте, выключены ли плита и электроприборы.</li>
+        <li>Не спешите, когда переходите дорогу.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Как пользоваться сайтом</h2>
+      <p><strong>А+</strong> — сделать текст крупнее.</p>
+      <p><strong>А−</strong> — сделать текст меньше.</p>
+      <p><strong>Высокий контраст</strong> — включить более контрастные цвета.</p>
+      <p>На телефоне можно нажать на номер, чтобы открыть приложение для звонков.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  Это демонстрационный сайт. При необходимости добавьте контакты родственников и местных служб, предварительно проверив их.
+</footer>
+<script>
+  let size = 20;
+  document.getElementById('bigger').addEventListener('click', () => {
+    size = Math.min(size + 2, 30);
+    document.body.style.fontSize = size + 'px';
+  });
+  document.getElementById('smaller').addEventListener('click', () => {
+    size = Math.max(size - 2, 16);
+    document.body.style.fontSize = size + 'px';
+  });
+  document.getElementById('contrast').addEventListener('click', () => {
+    document.body.classList.toggle('contrast');
+  });
+</script>
+</body>
+</html>
